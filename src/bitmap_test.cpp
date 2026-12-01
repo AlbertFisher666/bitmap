@@ -328,7 +328,7 @@ static void test_not_trailing(void) {
     /* n_bits = 10: one word, 54 trailing bits. */
     assert(bm_init(&a, 10) == BM_OK);
 
-    /* Empty → full. */
+    /* Empty -> full. */
     assert(bm_not(&a, &c) == BM_OK);
     assert(bm_count(&c) == 10);
     assert(bm_check(&c) == 0);
@@ -341,7 +341,7 @@ static void test_not_trailing(void) {
     bm_free(&a);
     bm_free(&c);
 
-    /* Full → empty. */
+    /* Full -> empty. */
     assert(bm_init(&a, 10) == BM_OK);
     assert(bm_set_all(&a) == BM_OK);
     assert(bm_not(&a, &c) == BM_OK);
