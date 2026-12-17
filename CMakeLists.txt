@@ -18,14 +18,14 @@ target_compile_options(bitmap_lib PRIVATE
     -Wall -Wextra -Wpedantic -Wshadow
 )
 
-add_executable(bitmap_test src/bitmap_test.cpp)
+add_executable(bitmap_test tests/bitmap_test.cpp)
 target_link_libraries(bitmap_test PRIVATE bitmap_lib)
 target_compile_options(bitmap_test PRIVATE
     -Wall -Wextra -Wpedantic -Wshadow
     -UNDEBUG
 )
 
-add_executable(bitmap_demo src/bitmap_demo.cpp)
+add_executable(bitmap_demo tests/bitmap_demo.cpp)
 target_link_libraries(bitmap_demo PRIVATE bitmap_lib)
 target_compile_options(bitmap_demo PRIVATE
     -Wall -Wextra -Wpedantic -Wshadow

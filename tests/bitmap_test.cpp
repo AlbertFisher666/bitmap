@@ -411,6 +411,16 @@ static void test_invalid(void) {
     assert(bm_test(&bm, 0) == 0);
     assert(bm_valid(&bm) == 0);
 
+    /*SIZE_MAX rejected: no overflow in n_words computation. */
+    Bitmap big;
+    assert(bm_init(&big, SIZE_MAX) == BM_ERR_RANGE);
+    assert(!bm_valid(&big));
+    assert(big.words == NULL);
+    assert(big.n_bits == 0);
+    assert(big.n_words == 0);
+    assert(big.count == 0);
+    bm_free(&big);
+
     /* NULL lifecycle. */
     assert(bm_init(NULL, 10) == BM_ERR_INVALID);
     bm_free(NULL);                      /* no-op, must not crash */

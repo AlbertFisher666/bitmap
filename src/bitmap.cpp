@@ -52,6 +52,10 @@ const char* bm_error_string(int err) {
 int bm_init(Bitmap* bm, bm_size n_bits) {
     bm_size bytes;
 
+    if (n_bits > SIZE_MAX - (BM_BITS_PER_WORD - 1)) {
+        return BM_ERR_RANGE;
+    }
+
     if (bm == NULL) return BM_ERR_INVALID;
 
     /* Release previous storage, if any. */
